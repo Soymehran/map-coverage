@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_98a37562ecac1be4436df4cae3413e84 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 150px;
+        background-color: white;
+        border: 2px solid grey;
+        z-index: 9999;
+        font-size: 13px;
+        padding: 10px;
+        border-radius: 5px;
+    ">
+        <b>User Status</b><br><br>
+
+        <span style="
+            display:inline-block;
+            width:12px;
+            height:12px;
+            background:#006400;
+            border-radius:50%;
+        "></span>
+        Elite
+        <br>
+
+        <span style="
+            display:inline-block;
+            width:12px;
+            height:12px;
+            background:#7CFC00;
+            border-radius:50%;
+        "></span>
+        Healthy
+        <br>
+
+        <span style="
+            display:inline-block;
+            width:12px;
+            height:12px;
+            background:#D4A017;
+            border-radius:50%;
+        "></span>
+        Moderate
+        <br>
+
+        <span style="
+            display:inline-block;
+            width:12px;
+            height:12px;
+            background:#800020;
+            border-radius:50%;
+        "></span>
+        Low
+    </div>
+    
+    
+            <div class="folium-map" id="map_98a37562ecac1be4436df4cae3413e84" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_98a37562ecac1be4436df4cae3413e84 = L.map(
+                "map_98a37562ecac1be4436df4cae3413e84",
+                {
+                    center: [33.493545523484094, 48.35714043980497],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9ca7d3dce681491ae3e7a8bf14a57cd5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9ca7d3dce681491ae3e7a8bf14a57cd5.addTo(map_98a37562ecac1be4436df4cae3413e84);
+        
+    
+        function geo_json_1b86e7f8749c1ab58997ee55710aeb64_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "blue", "fillOpacity": 0.15, "weight": 1};
+            }
+        }
+
+        function geo_json_1b86e7f8749c1ab58997ee55710aeb64_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1b86e7f8749c1ab58997ee55710aeb64 = L.geoJson(null, {
+                onEachFeature: geo_json_1b86e7f8749c1ab58997ee55710aeb64_onEachFeature,
+            
+                style: geo_json_1b86e7f8749c1ab58997ee55710aeb64_styler,
+            ...{
+}
+        });
+
+        function geo_json_1b86e7f8749c1ab58997ee55710aeb64_add (data) {
+            geo_json_1b86e7f8749c1ab58997ee55710aeb64
+                .addData(data);
+        }
+            geo_json_1b86e7f8749c1ab58997ee55710aeb64_add({"bbox": [48.32222390815976, 33.45226442941125, 48.381839493064824, 33.5409036625674], "features": [{"bbox": [48.34866507397093, 33.47245889486429, 48.3527975630809, 33.47582508853863], "geometry": {"coordinates": [[[48.34866507397093, 33.47382928820434], [48.350152153095955, 33.47245889486429], [48.35221835685178, 33.47277154351499], [48.3527975630809, 33.47445463526739], [48.351310460938194, 33.47582508853863], [48.34924417558198, 33.475512390124614], [48.34866507397093, 33.47382928820434]]], "type": "Polygon"}, "id": "0", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccd8afffff", "user_count": 1, "user_status": "Moderate"}, "type": "Feature"}, {"bbox": [48.347757014249304, 33.475512390124614, 48.351889666565285, 33.478878690233806], "geometry": {"coordinates": [[[48.347757014249304, 33.476882786917216], [48.34924417558198, 33.475512390124614], [48.351310460938194, 33.47582508853863], [48.351889666565285, 33.477508233510434], [48.35040248220937, 33.478878690233806], [48.348336115247534, 33.478565942052946], [48.347757014249304, 33.476882786917216]]], "type": "Polygon"}, "id": "1", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccd8a7ffff", "user_count": 1, "user_status": "Healthy"}, "type": "Feature"}, {"bbox": [48.35486389386247, 33.473396757293735, 48.35899672786388, 33.476763016710535], "geometry": {"coordinates": [[[48.35486389386247, 33.47476726703606], [48.35635093680424, 33.473396757293735], [48.358417312994916, 33.47370932241548], [48.35899672786388, 33.47539244703195], [48.35750966192595, 33.476763016710535], [48.355443204113136, 33.476450401834754], [48.35486389386247, 33.47476726703606]]], "type": "Polygon"}, "id": "2", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccd9cbffff", "user_count": 1, "user_status": "Moderate"}, "type": "Feature"}, {"bbox": [48.36000216652353, 33.49970486094243, 48.36413699713419, 33.503072102772926], "geometry": {"coordinates": [[[48.36000216652353, 33.501075631045836], [48.361489794919734, 33.49970486094243], [48.36355716937221, 33.500017656902], [48.36413699713419, 33.501701272726656], [48.362649345740614, 33.503072102772926], [48.36058188958038, 33.50275925705001], [48.36000216652353, 33.501075631045836]]], "type": "Polygon"}, "id": "3", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8ccca0fffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.36786903367643, 33.51685525701928, 48.37200537203618, 33.5202231614308], "geometry": {"coordinates": [[[48.36786903367643, 33.51822627705776], [48.3693570009483, 33.51685525701928], [48.371425129240365, 33.517168134330966], [48.37200537203618, 33.518852081441594], [48.3705173817824, 33.5202231614308], [48.368449171712655, 33.519910234356985], [48.36786903367643, 33.51822627705776]]], "type": "Polygon"}, "id": "4", "properties": {"MarketingAreaName": "Jade Kermanshah", "h3_cell": "892c8cccb8bffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.355771625962326, 33.47034316944929, 48.35990429672472, 33.47370932241548], "geometry": {"coordinates": [[[48.355771625962326, 33.47171367571837], [48.35725858670149, 33.47034316944929], [48.359324881275285, 33.47065568482052], [48.35990429672472, 33.47233875620969], [48.358417312994916, 33.47370932241548], [48.35635093680424, 33.473396757293735], [48.355771625962326, 33.47171367571837]]], "type": "Polygon"}, "id": "5", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccd827ffff", "user_count": 1, "user_status": "Moderate"}, "type": "Feature"}, {"bbox": [48.354630763741824, 33.506871524376784, 48.35876583031018, 33.51023899916968], "geometry": {"coordinates": [[[48.354630763741824, 33.50824224469627], [48.356118615983924, 33.506871524376784], [48.35818610841411, 33.507184486596636], [48.35876583031018, 33.50886821891102], [48.35727795504611, 33.51023899916968], [48.35521038090589, 33.50992598717312], [48.354630763741824, 33.50824224469627]]], "type": "Polygon"}, "id": "6", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8cccabbffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.35758684179977, 33.46423616392254, 48.361719186115714, 33.46760210394372], "geometry": {"coordinates": [[[48.35758684179977, 33.465606663212746], [48.359073638157945, 33.46423616392254], [48.36113976951377, 33.464548579803186], [48.361719186115714, 33.466231544715896], [48.36023236677796, 33.46760210394372], [48.35816615381577, 33.467289638319535], [48.35758684179977, 33.465606663212746]]], "type": "Polygon"}, "id": "7", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccdb93ffff", "user_count": 1, "user_status": "Low"}, "type": "Feature"}, {"bbox": [48.36348102270916, 33.509806970980655, 48.36761668882337, 33.5131745973176], "geometry": {"coordinates": [[[48.36348102270916, 33.511177867751215], [48.364968861684716, 33.509806970980655], [48.36703665387019, 33.51011983252386], [48.36761668882337, 33.511803640600476], [48.36612882685541, 33.5131745973176], [48.36406095292459, 33.51286168600991], [48.36348102270916, 33.511177867751215]]], "type": "Polygon"}, "id": "8", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8cccbdbffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.35727795504611, 33.50886821891102, 48.36141327595073, 33.51223577966205], "geometry": {"coordinates": [[[48.35727795504611, 33.51023899916968], [48.35876583031018, 33.50886821891102], [48.36083344990174, 33.509181164171046], [48.36141327595073, 33.5108649394619], [48.35992537767269, 33.51223577966205], [48.357857676357554, 33.5119227846282], [48.35727795504611, 33.51023899916968]]], "type": "Polygon"}, "id": "9", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8cccaa3ffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.36537256811417, 33.49253811511184, 48.36950716271062, 33.495905123871594], "geometry": {"coordinates": [[[48.36537256811417, 33.493908934907004], [48.36685997269596, 33.49253811511184], [48.368927229142464, 33.492850744849186], [48.36950716271062, 33.494534244129945], [48.368019735156075, 33.495905123871594], [48.36595239700409, 33.49559244438433], [48.36537256811417, 33.493908934907004]]], "type": "Polygon"}, "id": "10", "properties": {"MarketingAreaName": "Sabze Meydan", "h3_cell": "892c8ccca6bffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.33578237576532, 33.53753517106331, 48.33991864021513, 33.5409036625674], "geometry": {"coordinates": [[[48.33578237576532, 33.53890575124928], [48.33727114682599, 33.53753517106331], [48.33933923818564, 33.537848781753155], [48.33991864021513, 33.53953302245468], [48.3384298460419, 33.5409036625674], [48.33636167294966, 33.5405900020502], [48.33578237576532, 33.53890575124928]]], "type": "Polygon"}, "id": "11", "properties": {"MarketingAreaName": "Jade Kermanshah", "h3_cell": "892c8cccdcbffff", "user_count": 1, "user_status": "Low"}, "type": "Feature"}, {"bbox": [48.362573031640586, 33.51286168600991, 48.36670886125077, 33.51622941862562], "geometry": {"coordinates": [[[48.362573031640586, 33.514232586153874], [48.36406095292459, 33.51286168600991], [48.36612882685541, 33.5131745973176], [48.36670886125077, 33.51485845853555], [48.36522091696883, 33.51622941862562], [48.36315296128739, 33.51591645754995], [48.362573031640586, 33.514232586153874]]], "type": "Polygon"}, "id": "12", "properties": {"MarketingAreaName": "Jade Kermanshah", "h3_cell": "892c8cccbd3ffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.34519118795501, 33.46236108417608, 48.34932284269561, 33.46572689266298], "geometry": {"coordinates": [[[48.34519118795501, 33.46373135072134], [48.34667805665168, 33.46236108417608], [48.34874384324157, 33.462673667030266], [48.34932284269561, 33.46435656619021], [48.34783595097634, 33.46572689266298], [48.34577008282358, 33.46541426004663], [48.34519118795501, 33.46373135072134]]], "type": "Polygon"}, "id": "13", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccd80bffff", "user_count": 1, "user_status": "Low"}, "type": "Feature"}, {"bbox": [48.341718542021425, 33.45226442941125, 48.34584936269464, 33.45562985253018], "geometry": {"coordinates": [[[48.341718542021425, 33.453634569124276], [48.343205200334296, 33.45226442941125], [48.34527056990922, 33.452576946416166], [48.34584936269464, 33.45425965289341], [48.34436268135429, 33.45562985253018], [48.34229723025396, 33.455317285764295], [48.341718542021425, 33.453634569124276]]], "type": "Polygon"}, "id": "14", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccda97ffff", "user_count": 1, "user_status": "Low"}, "type": "Feature"}, {"bbox": [48.36355716937221, 33.49864683026196, 48.367692090811666, 33.50201405172427], "geometry": {"coordinates": [[[48.36355716937221, 33.500017656902], [48.365044738487114, 33.49864683026196], [48.36711215834987, 33.49895955950266], [48.367692090811666, 33.500643165138634], [48.36620449871296, 33.50201405172427], [48.36413699713419, 33.501701272726656], [48.36355716937221, 33.500017656902]]], "type": "Polygon"}, "id": "15", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8ccca77ffff", "user_count": 2, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.36091007128673, 33.49665052140758, 48.365044738487114, 33.500017656902], "geometry": {"coordinates": [[[48.36091007128673, 33.49802128810431], [48.36239761740979, 33.49665052140758], [48.364464910159775, 33.49696326760731], [48.365044738487114, 33.49864683026196], [48.36355716937221, 33.500017656902], [48.361489794919734, 33.49970486094243], [48.36091007128673, 33.49802128810431]]], "type": "Polygon"}, "id": "16", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8ccca73ffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.34396464700418, 33.51004422858576, 48.348099440693744, 33.51341176427082], "geometry": {"coordinates": [[[48.34396464700418, 33.51141477916501], [48.34545267700637, 33.51004422858576], [48.347520033009566, 33.51035739098646], [48.348099440693744, 33.5120411537607], [48.346611387628954, 33.51341176427082], [48.34454394994051, 33.51309855207419], [48.34396464700418, 33.51141477916501]]], "type": "Polygon"}, "id": "17", "properties": {"MarketingAreaName": "Jade Kermanshah", "h3_cell": "892c8ccce2fffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.356369718788024, 33.5119227846282, 48.360505203145046, 33.51529045165682], "geometry": {"coordinates": [[[48.356369718788024, 33.51329356825034], [48.357857676357554, 33.5119227846282], [48.35992537767269, 33.51223577966205], [48.360505203145046, 33.51391960809366], [48.359017222556034, 33.51529045165682], [48.35694943951208, 33.51497740684568], [48.356369718788024, 33.51329356825034]]], "type": "Polygon"}, "id": "18", "properties": {"MarketingAreaName": "Jade Kermanshah", "h3_cell": "892c8cccab7ffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.355694111378746, 33.48149999873673, 48.35982752600368, 33.48486655706781], "geometry": {"coordinates": [[[48.355694111378746, 33.48287057532857], [48.35718134175713, 33.48149999873673], [48.359248008247555, 33.48181264646337], [48.35982752600368, 33.48349592053827], [48.35834027262606, 33.48486655706781], [48.35627352448949, 33.48455385958308], [48.355694111378746, 33.48287057532857]]], "type": "Polygon"}, "id": "19", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccd98bffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.3777034638274, 33.505573864026445, 48.381839493064824, 33.50894140875994], "geometry": {"coordinates": [[[48.3777034638274, 33.50694498700279], [48.37919106548296, 33.505573864026445], [48.38125903921352, 33.505886458569485], [48.381839493064824, 33.507570225826], [48.380351868471045, 33.50894140875994], [48.378283812962124, 33.50862876447808], [48.3777034638274, 33.50694498700279]]], "type": "Polygon"}, "id": "20", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8cccb4fffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.3431356697252, 33.50193905784649, 48.347269882375635, 33.50530629494617], "geometry": {"coordinates": [[[48.3431356697252, 33.50330954179812], [48.34462351207707, 33.50193905784649], [48.34669057757271, 33.50225213758487], [48.347269882375635, 33.50393575106508], [48.345782016964215, 33.50530629494617], [48.34371486980739, 33.50499316541593], [48.3431356697252, 33.50330954179812]]], "type": "Polygon"}, "id": "21", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8ccce6fffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.35123213733527, 33.48561167545651, 48.355365624397805, 33.488978360529835], "geometry": {"coordinates": [[[48.35123213733527, 33.4869821989839], [48.35271950916805, 33.48561167545651], [48.354786211878775, 33.485924439615346], [48.355365624397805, 33.48760777706794], [48.353878229546716, 33.488978360529835], [48.35181144519283, 33.48866554660298], [48.35123213733527, 33.4869821989839]]], "type": "Polygon"}, "id": "22", "properties": {"MarketingAreaName": "Sabze Meydan", "h3_cell": "892c8ccd993ffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.35297016437166, 33.490661751173214, 48.357104068920854, 33.49402862866079], "geometry": {"coordinates": [[[48.35297016437166, 33.49203233805393], [48.35445764147123, 33.490661751173214], [48.356524552915864, 33.49097454818464], [48.357104068920854, 33.492657981843706], [48.355616568805445, 33.49402862866079], [48.35354957569886, 33.49371578188079], [48.35297016437166, 33.49203233805393]]], "type": "Polygon"}, "id": "23", "properties": {"MarketingAreaName": "Sabze Meydan", "h3_cell": "892c8ccca5bffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.32222390815976, 33.452502934150765, 48.32635385722546, 33.45586826590412], "geometry": {"coordinates": [[[48.32222390815976, 33.453872728305925], [48.3237107566688, 33.452502934150765], [48.32577569046998, 33.45281575102289], [48.32635385722546, 33.45449841184087], [48.32486698561894, 33.45586826590412], [48.32280197035238, 33.455555399239636], [48.32222390815976, 33.453872728305925]]], "type": "Polygon"}, "id": "24", "properties": {"MarketingAreaName": "Masur", "h3_cell": "892c8ccde13ffff", "user_count": 1, "user_status": "Low"}, "type": "Feature"}, {"bbox": [48.36113976951377, 33.46317802408054, 48.36527220457416, 33.4665439437044], "geometry": {"coordinates": [[[48.36113976951377, 33.464548579803186], [48.3626265066676, 33.46317802408054], [48.36469268339153, 33.46349037333191], [48.36527220457416, 33.46517332804139], [48.36378544445426, 33.4665439437044], [48.361719186115714, 33.466231544715896], [48.36113976951377, 33.464548579803186]]], "type": "Polygon"}, "id": "25", "properties": {"MarketingAreaName": "IranMehr", "h3_cell": "892c8ccdb83ffff", "user_count": 1, "user_status": "Low"}, "type": "Feature"}, {"bbox": [48.37422209458288, 33.49547199875732, 48.378357288313225, 33.49883915900501], "geometry": {"coordinates": [[[48.37422209458288, 33.496842994961604], [48.375709485787844, 33.49547199875732], [48.377777041783666, 33.49578452783193], [48.378357288313225, 33.49746810284684], [48.37686987416509, 33.49883915900501], [48.37480223642849, 33.4985265801927], [48.37422209458288, 33.496842994961604]]], "type": "Polygon"}, "id": "26", "properties": {"MarketingAreaName": "Sabze Meydan", "h3_cell": "892c8c5648bffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.35281404608254, 33.512980506473546, 48.35694943951208, 33.51634819382047], "geometry": {"coordinates": [[[48.35281404608254, 33.514351233510084], [48.354302062932526, 33.512980506473546], [48.356369718788024, 33.51329356825034], [48.35694943951208, 33.51497740684568], [48.35546139962904, 33.51634819382047], [48.35339366205295, 33.51603508226], [48.35281404608254, 33.514351233510084]]], "type": "Polygon"}, "id": "27", "properties": {"MarketingAreaName": "Jade Kermanshah", "h3_cell": "892c8ccc84fffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}, {"bbox": [48.362649345740614, 33.501701272726656, 48.36678443061738, 33.50506860051831], "geometry": {"coordinates": [[[48.362649345740614, 33.503072102772926], [48.36413699713419, 33.501701272726656], [48.36620449871296, 33.50201405172427], [48.36678443061738, 33.50369771052689], [48.36529675623445, 33.50506860051831], [48.363229172934396, 33.50475577176027], [48.362649345740614, 33.503072102772926]]], "type": "Polygon"}, "id": "28", "properties": {"MarketingAreaName": "Q-Shirkhargah", "h3_cell": "892c8ccca3bffff", "user_count": 1, "user_status": "Elite"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_1b86e7f8749c1ab58997ee55710aeb64.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["h3_cell", "user_count", "MarketingAreaName", "user_status"];
+    let aliases = ["H3:", "Users:", "Area:", "Status:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1b86e7f8749c1ab58997ee55710aeb64.addTo(map_98a37562ecac1be4436df4cae3413e84);
+        
+    
+            var feature_group_174bbbefaec3fffab9f41f3790a9c839 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_9c54f1de2805d2959dac3bd207dfe5ff = L.circleMarker(
+                [33.47414197565576, 48.35073128978273],
+                {"bubblingMouseEvents": true, "color": "#D4A017", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D4A017", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_7d84026fe328eb34134e6a2e3e0a69a1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8be5c8a9fcfa05220c9ad511ab64745c = $(`<div id="html_8be5c8a9fcfa05220c9ad511ab64745c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccd8afffff<br><b>Status:</b> Moderate<br><b>Users:</b> 1<br><b>Products:</b> 14<br><b>Super:</b> 4<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccd8afffff</div>`)[0];
+                popup_7d84026fe328eb34134e6a2e3e0a69a1.setContent(html_8be5c8a9fcfa05220c9ad511ab64745c);
+            
+        
+
+        circle_marker_9c54f1de2805d2959dac3bd207dfe5ff.bindPopup(popup_7d84026fe328eb34134e6a2e3e0a69a1)
+        ;
+
+        
+    
+    
+            var circle_marker_97caeae793167e58293cdffa454d3b20 = L.circleMarker(
+                [33.47719552413526, 48.34982331166047],
+                {"bubblingMouseEvents": true, "color": "#7CFC00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7CFC00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_4b364bc8f6361ed04abcef62755b02a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f9b658134a159272ffd9e701b921d3f = $(`<div id="html_9f9b658134a159272ffd9e701b921d3f" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccd8a7ffff<br><b>Status:</b> Healthy<br><b>Users:</b> 1<br><b>Products:</b> 21<br><b>Super:</b> 6<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccd8a7ffff</div>`)[0];
+                popup_4b364bc8f6361ed04abcef62755b02a3.setContent(html_9f9b658134a159272ffd9e701b921d3f);
+            
+        
+
+        circle_marker_97caeae793167e58293cdffa454d3b20.bindPopup(popup_4b364bc8f6361ed04abcef62755b02a3)
+        ;
+
+        
+    
+    
+            var circle_marker_2768e23a7e98c128a1d9fc2219196ddf = L.circleMarker(
+                [33.47507987095862, 48.356930282124445],
+                {"bubblingMouseEvents": true, "color": "#D4A017", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D4A017", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_ff377e0d43bc05b157884be7c206e788 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_243d4ac6c84ba1d7a4dc664c38ab172c = $(`<div id="html_243d4ac6c84ba1d7a4dc664c38ab172c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccd9cbffff<br><b>Status:</b> Moderate<br><b>Users:</b> 1<br><b>Products:</b> 20<br><b>Super:</b> 4<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccd9cbffff</div>`)[0];
+                popup_ff377e0d43bc05b157884be7c206e788.setContent(html_243d4ac6c84ba1d7a4dc664c38ab172c);
+            
+        
+
+        circle_marker_2768e23a7e98c128a1d9fc2219196ddf.bindPopup(popup_ff377e0d43bc05b157884be7c206e788)
+        ;
+
+        
+    
+    
+            var circle_marker_9719cd2a37ea22b791aa70d905a88e91 = L.circleMarker(
+                [33.5013884658328, 48.36206955307004],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_9de1f791da1879b202ae72175b6edfd5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_151ed786db88bc620a1ac059ca98225c = $(`<div id="html_151ed786db88bc620a1ac059ca98225c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8ccca0fffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 48<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8ccca0fffff</div>`)[0];
+                popup_9de1f791da1879b202ae72175b6edfd5.setContent(html_151ed786db88bc620a1ac059ca98225c);
+            
+        
+
+        circle_marker_9719cd2a37ea22b791aa70d905a88e91.bindPopup(popup_9de1f791da1879b202ae72175b6edfd5)
+        ;
+
+        
+    
+    
+            var circle_marker_6d112d19f2a84bfc6b8b9fe757bc501e = L.circleMarker(
+                [33.518539193213485, 48.36993717408829],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_e45445877d94b63a2754273cb6ea11d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_caa1f0d23f663c813319dad261d9249e = $(`<div id="html_caa1f0d23f663c813319dad261d9249e" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_466_892c8cccb8bffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 26<br><b>Super:</b> 16<br><b>City:</b> 136<br><b>Area:</b> Jade Kermanshah<br><b>H3:</b> 892c8cccb8bffff</div>`)[0];
+                popup_e45445877d94b63a2754273cb6ea11d3.setContent(html_caa1f0d23f663c813319dad261d9249e);
+            
+        
+
+        circle_marker_6d112d19f2a84bfc6b8b9fe757bc501e.bindPopup(popup_e45445877d94b63a2754273cb6ea11d3)
+        ;
+
+        
+    
+    
+            var circle_marker_728b96a34349541bcf029720bcc234cd = L.circleMarker(
+                [33.472026229887106, 48.35783793260844],
+                {"bubblingMouseEvents": true, "color": "#D4A017", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D4A017", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_a3d3ca4eff1ed1b7ac2474282466b92d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7a77a29d5f440668703bf5894db3a7c4 = $(`<div id="html_7a77a29d5f440668703bf5894db3a7c4" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccd827ffff<br><b>Status:</b> Moderate<br><b>Users:</b> 1<br><b>Products:</b> 12<br><b>Super:</b> 4<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccd827ffff</div>`)[0];
+                popup_a3d3ca4eff1ed1b7ac2474282466b92d.setContent(html_7a77a29d5f440668703bf5894db3a7c4);
+            
+        
+
+        circle_marker_728b96a34349541bcf029720bcc234cd.bindPopup(popup_a3d3ca4eff1ed1b7ac2474282466b92d)
+        ;
+
+        
+    
+    
+            var circle_marker_75364d3a23200b7c1e8e6df977451744 = L.circleMarker(
+                [33.5085552457517, 48.35669826825588],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_b78f43810864d2ff202d36fc78abba7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_790ce80d8d30cd288e512c96d48c8290 = $(`<div id="html_790ce80d8d30cd288e512c96d48c8290" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8cccabbffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 45<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8cccabbffff</div>`)[0];
+                popup_b78f43810864d2ff202d36fc78abba7f.setContent(html_790ce80d8d30cd288e512c96d48c8290);
+            
+        
+
+        circle_marker_75364d3a23200b7c1e8e6df977451744.bindPopup(popup_b78f43810864d2ff202d36fc78abba7f)
+        ;
+
+        
+    
+    
+            var circle_marker_e2d0820ad5f1b6eb198a62812a0789a9 = L.circleMarker(
+                [33.465919117884305, 48.3596529852299],
+                {"bubblingMouseEvents": true, "color": "#800020", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800020", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_87ccd2476989b94662b08006e537b591 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c7b5c0cbf31867431086e6b0d895558 = $(`<div id="html_9c7b5c0cbf31867431086e6b0d895558" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccdb93ffff<br><b>Status:</b> Low<br><b>Users:</b> 1<br><b>Products:</b> 5<br><b>Super:</b> 2<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccdb93ffff</div>`)[0];
+                popup_87ccd2476989b94662b08006e537b591.setContent(html_9c7b5c0cbf31867431086e6b0d895558);
+            
+        
+
+        circle_marker_e2d0820ad5f1b6eb198a62812a0789a9.bindPopup(popup_87ccd2476989b94662b08006e537b591)
+        ;
+
+        
+    
+    
+            var circle_marker_41661454c85ad65a215b43277431145b = L.circleMarker(
+                [33.51149076813181, 48.36554882700103],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_bbdfe3d08b52ba48f680bc94e23cb677 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e84c021658097f0f7683efbea3305455 = $(`<div id="html_e84c021658097f0f7683efbea3305455" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8cccbdbffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 44<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8cccbdbffff</div>`)[0];
+                popup_bbdfe3d08b52ba48f680bc94e23cb677.setContent(html_e84c021658097f0f7683efbea3305455);
+            
+        
+
+        circle_marker_41661454c85ad65a215b43277431145b.bindPopup(popup_bbdfe3d08b52ba48f680bc94e23cb677)
+        ;
+
+        
+    
+    
+            var circle_marker_13798b8dbe4343bf887f4aa56fcb15f0 = L.circleMarker(
+                [33.51055198326699, 48.3593455867287],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_3011e34eb12c754c81a6419384ec80c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ed7594c9d1151c8ab5b8c53a404f5b8 = $(`<div id="html_8ed7594c9d1151c8ab5b8c53a404f5b8" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8cccaa3ffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 45<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8cccaa3ffff</div>`)[0];
+                popup_3011e34eb12c754c81a6419384ec80c5.setContent(html_8ed7594c9d1151c8ab5b8c53a404f5b8);
+            
+        
+
+        circle_marker_13798b8dbe4343bf887f4aa56fcb15f0.bindPopup(popup_3011e34eb12c754c81a6419384ec80c5)
+        ;
+
+        
+    
+    
+            var circle_marker_8d989d20fc7ee5b06657798fd81f3ee6 = L.circleMarker(
+                [33.494221603463494, 48.36743983666489],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_81ecc3154e187e0bd1a090446c96d953 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16c12526fcd336b96c94c67462b44596 = $(`<div id="html_16c12526fcd336b96c94c67462b44596" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_463_892c8ccca6bffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 48<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Sabze Meydan<br><b>H3:</b> 892c8ccca6bffff</div>`)[0];
+                popup_81ecc3154e187e0bd1a090446c96d953.setContent(html_16c12526fcd336b96c94c67462b44596);
+            
+        
+
+        circle_marker_8d989d20fc7ee5b06657798fd81f3ee6.bindPopup(popup_81ecc3154e187e0bd1a090446c96d953)
+        ;
+
+        
+    
+    
+            var circle_marker_95c2bbbebd5105a9069d9d75746b9cdc = L.circleMarker(
+                [33.53921940080923, 48.3378504791752],
+                {"bubblingMouseEvents": true, "color": "#800020", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800020", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_c04734ab30783364fdc0e6b0b142390e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52b5850722e738d01debcc608e8eada6 = $(`<div id="html_52b5850722e738d01debcc608e8eada6" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_466_892c8cccdcbffff<br><b>Status:</b> Low<br><b>Users:</b> 1<br><b>Products:</b> 5<br><b>Super:</b> 0<br><b>City:</b> 136<br><b>Area:</b> Jade Kermanshah<br><b>H3:</b> 892c8cccdcbffff</div>`)[0];
+                popup_c04734ab30783364fdc0e6b0b142390e.setContent(html_52b5850722e738d01debcc608e8eada6);
+            
+        
+
+        circle_marker_95c2bbbebd5105a9069d9d75746b9cdc.bindPopup(popup_c04734ab30783364fdc0e6b0b142390e)
+        ;
+
+        
+    
+    
+            var circle_marker_7f209dfe95d931f8f4106bab977b424a = L.circleMarker(
+                [33.51454553630223, 48.36464091767682],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_626138fc223b37f1a5d93aa3846cb1a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a5c234ea8193fe7eb948b80e524457c = $(`<div id="html_8a5c234ea8193fe7eb948b80e524457c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_466_892c8cccbd3ffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 38<br><b>Super:</b> 18<br><b>City:</b> 136<br><b>Area:</b> Jade Kermanshah<br><b>H3:</b> 892c8cccbd3ffff</div>`)[0];
+                popup_626138fc223b37f1a5d93aa3846cb1a4.setContent(html_8a5c234ea8193fe7eb948b80e524457c);
+            
+        
+
+        circle_marker_7f209dfe95d931f8f4106bab977b424a.bindPopup(popup_626138fc223b37f1a5d93aa3846cb1a4)
+        ;
+
+        
+    
+    
+            var circle_marker_823b57bf7ec3697c6498fb70066a2606 = L.circleMarker(
+                [33.464043972366284, 48.34725698658855],
+                {"bubblingMouseEvents": true, "color": "#800020", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800020", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_c395a2793ba0b53fe27b0b32d9404faa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95fe6ec19df1e387066e848b365a7bb7 = $(`<div id="html_95fe6ec19df1e387066e848b365a7bb7" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccd80bffff<br><b>Status:</b> Low<br><b>Users:</b> 1<br><b>Products:</b> 7<br><b>Super:</b> 4<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccd80bffff</div>`)[0];
+                popup_c395a2793ba0b53fe27b0b32d9404faa.setContent(html_95fe6ec19df1e387066e848b365a7bb7);
+            
+        
+
+        circle_marker_823b57bf7ec3697c6498fb70066a2606.bindPopup(popup_c395a2793ba0b53fe27b0b32d9404faa)
+        ;
+
+        
+    
+    
+            var circle_marker_b9428699a18ecc8c7006573e3158c53f = L.circleMarker(
+                [33.453947124909966, 48.34378392362768],
+                {"bubblingMouseEvents": true, "color": "#800020", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800020", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_dafb12d3dd2ad837676274645c2cebfe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_68f1c87e17eddd430adff9b97512fddb = $(`<div id="html_68f1c87e17eddd430adff9b97512fddb" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccda97ffff<br><b>Status:</b> Low<br><b>Users:</b> 1<br><b>Products:</b> 4<br><b>Super:</b> 4<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccda97ffff</div>`)[0];
+                popup_dafb12d3dd2ad837676274645c2cebfe.setContent(html_68f1c87e17eddd430adff9b97512fddb);
+            
+        
+
+        circle_marker_b9428699a18ecc8c7006573e3158c53f.bindPopup(popup_dafb12d3dd2ad837676274645c2cebfe)
+        ;
+
+        
+    
+    
+            var circle_marker_ddae430b14bb34c0b45a58e270a32c98 = L.circleMarker(
+                [33.500330424968446, 48.36562460133719],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_982077ef522135f4e1785e307c2f462e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ccf8c76f3948e777754a144631076a5d = $(`<div id="html_ccf8c76f3948e777754a144631076a5d" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8ccca77ffff<br><b>Status:</b> Elite<br><b>Users:</b> 2<br><b>Products:</b> 48<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8ccca77ffff</div>`)[0];
+                popup_982077ef522135f4e1785e307c2f462e.setContent(html_ccf8c76f3948e777754a144631076a5d);
+            
+        
+
+        circle_marker_ddae430b14bb34c0b45a58e270a32c98.bindPopup(popup_982077ef522135f4e1785e307c2f462e)
+        ;
+
+        
+    
+    
+            var circle_marker_7736ce16785da956b593b282ff5aec37 = L.circleMarker(
+                [33.498334073128134, 48.36297737613175],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_399fa33a5ec76fa46497ae8de1fdafe6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bae74e65a31561697cff497882727e1e = $(`<div id="html_bae74e65a31561697cff497882727e1e" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8ccca73ffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 48<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8ccca73ffff</div>`)[0];
+                popup_399fa33a5ec76fa46497ae8de1fdafe6.setContent(html_bae74e65a31561697cff497882727e1e);
+            
+        
+
+        circle_marker_7736ce16785da956b593b282ff5aec37.bindPopup(popup_399fa33a5ec76fa46497ae8de1fdafe6)
+        ;
+
+        
+    
+    
+            var circle_marker_eaa6a9a4ddee0baace3db81458b3e897 = L.circleMarker(
+                [33.511727980406135, 48.34603201506668],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_0833f6dc33326facbfd91dd130210df6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d778ee75996ed6d34ac3d7e4e8d5ce37 = $(`<div id="html_d778ee75996ed6d34ac3d7e4e8d5ce37" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_466_892c8ccce2fffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 35<br><b>Super:</b> 18<br><b>City:</b> 136<br><b>Area:</b> Jade Kermanshah<br><b>H3:</b> 892c8ccce2fffff</div>`)[0];
+                popup_0833f6dc33326facbfd91dd130210df6.setContent(html_d778ee75996ed6d34ac3d7e4e8d5ce37);
+            
+        
+
+        circle_marker_eaa6a9a4ddee0baace3db81458b3e897.bindPopup(popup_0833f6dc33326facbfd91dd130210df6)
+        ;
+
+        
+    
+    
+            var circle_marker_82c746084abb0bc884172155ad9f83f1 = L.circleMarker(
+                [33.51360660212475, 48.35843743219321],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_703b3d9db8e5aca2919b19df74c49d2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70d21a83d6ecea424502138f09c57e25 = $(`<div id="html_70d21a83d6ecea424502138f09c57e25" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_466_892c8cccab7ffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 41<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Jade Kermanshah<br><b>H3:</b> 892c8cccab7ffff</div>`)[0];
+                popup_703b3d9db8e5aca2919b19df74c49d2d.setContent(html_70d21a83d6ecea424502138f09c57e25);
+            
+        
+
+        circle_marker_82c746084abb0bc884172155ad9f83f1.bindPopup(popup_703b3d9db8e5aca2919b19df74c49d2d)
+        ;
+
+        
+    
+    
+            var circle_marker_4966f7747425a22dfa419a7452305b99 = L.circleMarker(
+                [33.48318326186431, 48.35776078994567],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_22f177a9a25370c900a5248a3d8f3c28 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33f9f155d1a2b51a88b241aff72ca020 = $(`<div id="html_33f9f155d1a2b51a88b241aff72ca020" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccd98bffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 32<br><b>Super:</b> 11<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccd98bffff</div>`)[0];
+                popup_22f177a9a25370c900a5248a3d8f3c28.setContent(html_33f9f155d1a2b51a88b241aff72ca020);
+            
+        
+
+        circle_marker_4966f7747425a22dfa419a7452305b99.bindPopup(popup_22f177a9a25370c900a5248a3d8f3c28)
+        ;
+
+        
+    
+    
+            var circle_marker_6a85c8e374c79a8f5484755ac30fad99 = L.circleMarker(
+                [33.50725762037671, 48.37977144969711],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_ca9783e4420437be5e458cdb7a1938e3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed6be4cbb16246d0d647f26b3ad0567f = $(`<div id="html_ed6be4cbb16246d0d647f26b3ad0567f" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8cccb4fffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 38<br><b>Super:</b> 18<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8cccb4fffff</div>`)[0];
+                popup_ca9783e4420437be5e458cdb7a1938e3.setContent(html_ed6be4cbb16246d0d647f26b3ad0567f);
+            
+        
+
+        circle_marker_6a85c8e374c79a8f5484755ac30fad99.bindPopup(popup_ca9783e4420437be5e458cdb7a1938e3)
+        ;
+
+        
+    
+    
+            var circle_marker_ff72556a18d69c6dbaa0f021f724b51c = L.circleMarker(
+                [33.5036226603686, 48.34520274727498],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_3e25d49cad49df42319b973b711a13d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6cdd9ddcb25c80679151aef4a7db8dee = $(`<div id="html_6cdd9ddcb25c80679151aef4a7db8dee" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8ccce6fffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 42<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8ccce6fffff</div>`)[0];
+                popup_3e25d49cad49df42319b973b711a13d9.setContent(html_6cdd9ddcb25c80679151aef4a7db8dee);
+            
+        
+
+        circle_marker_ff72556a18d69c6dbaa0f021f724b51c.bindPopup(popup_3e25d49cad49df42319b973b711a13d9)
+        ;
+
+        
+    
+    
+            var circle_marker_d1c2693589af9de086f2ed734f240972 = L.circleMarker(
+                [33.487295001956745, 48.353298852113305],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_51d63f473e34bf5ccd48a39bae456f3a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b402e5a9ca261d1c5c813e0904f26f36 = $(`<div id="html_b402e5a9ca261d1c5c813e0904f26f36" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_463_892c8ccd993ffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 47<br><b>Super:</b> 22<br><b>City:</b> 136<br><b>Area:</b> Sabze Meydan<br><b>H3:</b> 892c8ccd993ffff</div>`)[0];
+                popup_51d63f473e34bf5ccd48a39bae456f3a.setContent(html_b402e5a9ca261d1c5c813e0904f26f36);
+            
+        
+
+        circle_marker_d1c2693589af9de086f2ed734f240972.bindPopup(popup_51d63f473e34bf5ccd48a39bae456f3a)
+        ;
+
+        
+    
+    
+            var circle_marker_4b98b6293433e064d6779243dcd9a701 = L.circleMarker(
+                [33.492345173884374, 48.35503708788981],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_edc57d192407bf5f53e78ab53724cd7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d14dfa976ec8d0675ca15f35c3e771d7 = $(`<div id="html_d14dfa976ec8d0675ca15f35c3e771d7" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_463_892c8ccca5bffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 50<br><b>Super:</b> 22<br><b>City:</b> 136<br><b>Area:</b> Sabze Meydan<br><b>H3:</b> 892c8ccca5bffff</div>`)[0];
+                popup_edc57d192407bf5f53e78ab53724cd7d.setContent(html_d14dfa976ec8d0675ca15f35c3e771d7);
+            
+        
+
+        circle_marker_4b98b6293433e064d6779243dcd9a701.bindPopup(popup_edc57d192407bf5f53e78ab53724cd7d)
+        ;
+
+        
+    
+    
+            var circle_marker_0ece90fc200847e42259ad688c24e1f4 = L.circleMarker(
+                [33.454185583961866, 48.32428885394529],
+                {"bubblingMouseEvents": true, "color": "#800020", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800020", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_f4e6ac56ea0ab22b0cd91956425b212b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e53bd4dee6025f6003e427c40e265f5c = $(`<div id="html_e53bd4dee6025f6003e427c40e265f5c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_465_892c8ccde13ffff<br><b>Status:</b> Low<br><b>Users:</b> 1<br><b>Products:</b> 2<br><b>Super:</b> 2<br><b>City:</b> 136<br><b>Area:</b> Masur<br><b>H3:</b> 892c8ccde13ffff</div>`)[0];
+                popup_f4e6ac56ea0ab22b0cd91956425b212b.setContent(html_e53bd4dee6025f6003e427c40e265f5c);
+            
+        
+
+        circle_marker_0ece90fc200847e42259ad688c24e1f4.bindPopup(popup_f4e6ac56ea0ab22b0cd91956425b212b)
+        ;
+
+        
+    
+    
+            var circle_marker_b716be5b1d0035196ba3e31d3dcc58d5 = L.circleMarker(
+                [33.46486096784385, 48.36320595832016],
+                {"bubblingMouseEvents": true, "color": "#800020", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800020", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_501ab66504b83cba6326b9d7ba4bffc6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d44d427582c8130886a75d3b8fd23c6e = $(`<div id="html_d44d427582c8130886a75d3b8fd23c6e" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_464_892c8ccdb83ffff<br><b>Status:</b> Low<br><b>Users:</b> 1<br><b>Products:</b> 5<br><b>Super:</b> 2<br><b>City:</b> 136<br><b>Area:</b> IranMehr<br><b>H3:</b> 892c8ccdb83ffff</div>`)[0];
+                popup_501ab66504b83cba6326b9d7ba4bffc6.setContent(html_d44d427582c8130886a75d3b8fd23c6e);
+            
+        
+
+        circle_marker_b716be5b1d0035196ba3e31d3dcc58d5.bindPopup(popup_501ab66504b83cba6326b9d7ba4bffc6)
+        ;
+
+        
+    
+    
+            var circle_marker_eac33407012c51a1e086db064af2371e = L.circleMarker(
+                [33.49715556285714, 48.376289662705474],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_2c5a06202198de5ae5d3252cd20db770 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53e3640a338110669d16e2ac0dde6e4c = $(`<div id="html_53e3640a338110669d16e2ac0dde6e4c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_463_892c8c5648bffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 45<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Sabze Meydan<br><b>H3:</b> 892c8c5648bffff</div>`)[0];
+                popup_2c5a06202198de5ae5d3252cd20db770.setContent(html_53e3640a338110669d16e2ac0dde6e4c);
+            
+        
+
+        circle_marker_eac33407012c51a1e086db064af2371e.bindPopup(popup_2c5a06202198de5ae5d3252cd20db770)
+        ;
+
+        
+    
+    
+            var circle_marker_202ff30411d601a2fe343f30ac9ff59e = L.circleMarker(
+                [33.514664334129044, 48.354881714019925],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_173938cff480da7a3ed0a912c25255fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b68c1eb5c86cd512f45031cd7c4a45bd = $(`<div id="html_b68c1eb5c86cd512f45031cd7c4a45bd" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_466_892c8ccc84fffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 37<br><b>Super:</b> 18<br><b>City:</b> 136<br><b>Area:</b> Jade Kermanshah<br><b>H3:</b> 892c8ccc84fffff</div>`)[0];
+                popup_173938cff480da7a3ed0a912c25255fd.setContent(html_b68c1eb5c86cd512f45031cd7c4a45bd);
+            
+        
+
+        circle_marker_202ff30411d601a2fe343f30ac9ff59e.bindPopup(popup_173938cff480da7a3ed0a912c25255fd)
+        ;
+
+        
+    
+    
+            var circle_marker_2d5fab7c85672214a18e85e3724acfd1 = L.circleMarker(
+                [33.50338492059959, 48.36471685942062],
+                {"bubblingMouseEvents": true, "color": "#006400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_174bbbefaec3fffab9f41f3790a9c839);
+        
+    
+        var popup_75a0a98beec63b2e359d54874e9bfbd7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c91a586ca66e4089946e732c904e8f58 = $(`<div id="html_c91a586ca66e4089946e732c904e8f58" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 136_462_892c8ccca3bffff<br><b>Status:</b> Elite<br><b>Users:</b> 1<br><b>Products:</b> 48<br><b>Super:</b> 20<br><b>City:</b> 136<br><b>Area:</b> Q-Shirkhargah<br><b>H3:</b> 892c8ccca3bffff</div>`)[0];
+                popup_75a0a98beec63b2e359d54874e9bfbd7.setContent(html_c91a586ca66e4089946e732c904e8f58);
+            
+        
+
+        circle_marker_2d5fab7c85672214a18e85e3724acfd1.bindPopup(popup_75a0a98beec63b2e359d54874e9bfbd7)
+        ;
+
+        
+    
+    
+            feature_group_174bbbefaec3fffab9f41f3790a9c839.addTo(map_98a37562ecac1be4436df4cae3413e84);
+        
+    
+            var feature_group_796661d050a7f3e14daa63153abd2cde = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_99825fd159236897e36c0e027bd9ace5 = L.marker(
+                [33.470044227278386, 48.354109273320894],
+                {
+}
+            ).addTo(feature_group_796661d050a7f3e14daa63153abd2cde);
+        
+    
+            var div_icon_0be4e267f3796883671180d3f9c707c8 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    font-size:12px;\n                    font-weight:bold;\n                    background:#ffffffdd;\n                    border:1px solid #888;\n                    border-radius:4px;\n                    padding:2px 5px;\n                    white-space:nowrap;\n                    text-align:center\"\u003e\n                    Area IranMehr\u003cbr\u003e\n                    \u003csmall\u003e9 users\u003c/small\u003e\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+        
+    
+                marker_99825fd159236897e36c0e027bd9ace5.setIcon(div_icon_0be4e267f3796883671180d3f9c707c8);
+            
+    
+            var marker_5aac91974746a0ee1cd48fd973d01b94 = L.marker(
+                [33.51871717449748, 48.35529662203669],
+                {
+}
+            ).addTo(feature_group_796661d050a7f3e14daa63153abd2cde);
+        
+    
+            var div_icon_08f8dc9f4aaa2a61aeb8811eef009dc6 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    font-size:12px;\n                    font-weight:bold;\n                    background:#ffffffdd;\n                    border:1px solid #888;\n                    border-radius:4px;\n                    padding:2px 5px;\n                    white-space:nowrap;\n                    text-align:center\"\u003e\n                    Area Jade Kermanshah\u003cbr\u003e\n                    \u003csmall\u003e6 users\u003c/small\u003e\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+        
+    
+                marker_5aac91974746a0ee1cd48fd973d01b94.setIcon(div_icon_08f8dc9f4aaa2a61aeb8811eef009dc6);
+            
+    
+            var marker_20ebe8b42e098a5795460b5d10645c95 = L.marker(
+                [33.454185583961866, 48.32428885394529],
+                {
+}
+            ).addTo(feature_group_796661d050a7f3e14daa63153abd2cde);
+        
+    
+            var div_icon_5cb2b5cea1a43660c6c475b184984e18 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    font-size:12px;\n                    font-weight:bold;\n                    background:#ffffffdd;\n                    border:1px solid #888;\n                    border-radius:4px;\n                    padding:2px 5px;\n                    white-space:nowrap;\n                    text-align:center\"\u003e\n                    Area Masur\u003cbr\u003e\n                    \u003csmall\u003e1 users\u003c/small\u003e\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+        
+    
+                marker_20ebe8b42e098a5795460b5d10645c95.setIcon(div_icon_5cb2b5cea1a43660c6c475b184984e18);
+            
+    
+            var marker_049ee10615ba34d392bab10cca0ad012 = L.marker(
+                [33.50452465873933, 48.362757987025454],
+                {
+}
+            ).addTo(feature_group_796661d050a7f3e14daa63153abd2cde);
+        
+    
+            var div_icon_d426660933e882fb1dc5628ccd2eaf6a = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    font-size:12px;\n                    font-weight:bold;\n                    background:#ffffffdd;\n                    border:1px solid #888;\n                    border-radius:4px;\n                    padding:2px 5px;\n                    white-space:nowrap;\n                    text-align:center\"\u003e\n                    Area Q-Shirkhargah\u003cbr\u003e\n                    \u003csmall\u003e10 users\u003c/small\u003e\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+        
+    
+                marker_049ee10615ba34d392bab10cca0ad012.setIcon(div_icon_d426660933e882fb1dc5628ccd2eaf6a);
+            
+    
+            var marker_f36bfc8bce3ce2fa9135b06cd885830a = L.marker(
+                [33.49275433554044, 48.36301635984337],
+                {
+}
+            ).addTo(feature_group_796661d050a7f3e14daa63153abd2cde);
+        
+    
+            var div_icon_088c7b71ab8c27939dce94f846c0238e = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    font-size:12px;\n                    font-weight:bold;\n                    background:#ffffffdd;\n                    border:1px solid #888;\n                    border-radius:4px;\n                    padding:2px 5px;\n                    white-space:nowrap;\n                    text-align:center\"\u003e\n                    Area Sabze Meydan\u003cbr\u003e\n                    \u003csmall\u003e4 users\u003c/small\u003e\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+        
+    
+                marker_f36bfc8bce3ce2fa9135b06cd885830a.setIcon(div_icon_088c7b71ab8c27939dce94f846c0238e);
+            
+    
+            feature_group_796661d050a7f3e14daa63153abd2cde.addTo(map_98a37562ecac1be4436df4cae3413e84);
+        
+    
+            map_98a37562ecac1be4436df4cae3413e84.fitBounds(
+                [[33.45226442941125, 48.32222390815976], [33.5409036625674, 48.381839493064824]],
+                {}
+            );
+        
+    
+            var layer_control_57157ce22bd00b8bf74310fa0d1d23a5_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_9ca7d3dce681491ae3e7a8bf14a57cd5,
+                },
+                overlays :  {
+                    "H3 Cells" : geo_json_1b86e7f8749c1ab58997ee55710aeb64,
+                    "Clusters" : feature_group_174bbbefaec3fffab9f41f3790a9c839,
+                    "Area Labels" : feature_group_796661d050a7f3e14daa63153abd2cde,
+                },
+            };
+            let layer_control_57157ce22bd00b8bf74310fa0d1d23a5 = L.control.layers(
+                layer_control_57157ce22bd00b8bf74310fa0d1d23a5_layers.base_layers,
+                layer_control_57157ce22bd00b8bf74310fa0d1d23a5_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_98a37562ecac1be4436df4cae3413e84);
+
+        
+</script>
+</html>
